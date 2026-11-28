@@ -1,4 +1,4 @@
-const BUILD_VERSION = "2026-11-27.1";
+const BUILD_VERSION = "2026-11-28.1";
 
 const LS_KEYS = { lang: "EVAPCOselect:lang", quoteList: "EVAPCOselect:quoteList", quoteProjectInfo: "EVAPCOselect:quoteProjectInfo" };
 /* [EVAPCOselect] localStorage dùng chung origin với các PWA khác: mọi khóa của app này có tiền tố "EVAPCOselect:". */
@@ -332,7 +332,7 @@ function quoteFullSpecLines(src, m, requirement) {
   if (src.kind === "condenser") {
     lines.push(`${t("heatRejection")}: ${f(m.heatRejection)} kW`);
     lines.push(`${t("fan")}: ${t("qty")} ${f(m.fanQty)} \u00d7 ${t("airFlow")} ${f(m.fanAirFlow)} m\u00b3/h, ${t("power")} ${f(m.fanPower)} kW`);
-    if (m.pumpFlow != null) lines.push(`${t("pump")}: ${t("qty")} ${f(m.pumpQty || 1)} \u00d7 ${t("flow")} ${f(m.pumpFlow)} m\u00b3/h, ${t("power")} ${f(m.pumpPower)} kW`);
+    if (m.pumpFlow != null || m.pumpPower != null) lines.push(`${t("pump")}: ${t("qty")} ${f(m.pumpQty || 1)}${m.pumpFlow != null ? ` \u00d7 ${t("flow")} ${f(m.pumpFlow)} m\u00b3/h` : ""}, ${t("power")} ${f(m.pumpPower)} kW`);
     if (m.ammonia != null) lines.push(`${t("ammonia")}: ${f(m.ammonia)} kg`);
     if (m.pipeDN) lines.push(`DN: ${m.pipeDN}`);
     lines.push(`${t("dims")}: ${f(m.A)}\u00d7${f(m.B)}\u00d7${f(m.H)} mm`);
@@ -341,7 +341,7 @@ function quoteFullSpecLines(src, m, requirement) {
   } else if (src.kind === "coolingtower") {
     lines.push(`${t("nominalFlow")}: ${m.flow != null ? f(m.flow) + " m\u00b3/h" : "\u2014"}`);
     lines.push(`${t("fan")}: ${t("qty")} ${f(m.fanQty)} \u00d7 ${t("airFlow")} ${f(m.fanAirFlow)} m\u00b3/h, ${t("power")} ${f(m.fanPower)} kW`);
-    if (m.pumpFlow != null) lines.push(`${t("pump")}: ${t("qty")} ${f(m.pumpQty || 1)} \u00d7 ${t("flow")} ${f(m.pumpFlow)} m\u00b3/h, ${t("power")} ${f(m.pumpPower)} kW`);
+    if (m.pumpFlow != null || m.pumpPower != null) lines.push(`${t("pump")}: ${t("qty")} ${f(m.pumpQty || 1)}${m.pumpFlow != null ? ` \u00d7 ${t("flow")} ${f(m.pumpFlow)} m\u00b3/h` : ""}, ${t("power")} ${f(m.pumpPower)} kW`);
     if (m.pipeDN) lines.push(`DN: ${m.pipeDN}`);
     lines.push(`${t("dims")}: ${f(m.A)}\u00d7${f(m.B)}\u00d7${f(m.H)} mm`);
     lines.push(`${t("shipWeight")}: ${f(m.shipWeight)} kg`);
@@ -718,7 +718,7 @@ function renderSpec(sourceId, modelName, reqInfo) {
   if (src.kind === "condenser") rows.push(specRow(t("heatRejection"), `${m.heatRejection} kW`, "thermometer"));
   if (src.kind === "coolingtower") rows.push(specRow(t("nominalFlow"), m.flow != null ? `${m.flow} m³/h` : "—", "waves"));
   rows.push(specRow(t("fan"), `${t("qty")} ${m.fanQty} × ${t("airFlow")} ${m.fanAirFlow} m³/h, ${t("power")} ${m.fanPower} kW`, "fan", true));
-  if (m.pumpFlow != null) rows.push(specRow(t("pump"), `${t("qty")} ${m.pumpQty || 1} × ${t("flow")} ${m.pumpFlow} m³/h, ${t("power")} ${m.pumpPower} kW`, "droplets", true));
+  if (m.pumpFlow != null || m.pumpPower != null) rows.push(specRow(t("pump"), `${t("qty")} ${m.pumpQty || 1}${m.pumpFlow != null ? ` × ${t("flow")} ${m.pumpFlow} m³/h` : ""}, ${t("power")} ${m.pumpPower} kW`, "droplets", true));
   if (src.kind === "condenser" && m.ammonia != null) rows.push(specRow(t("ammonia"), `${m.ammonia} kg`, "snowflake"));
   if (m.pipeDN) rows.push(specRow("DN", m.pipeDN, "cog"));
   rows.push(specRow(t("dims"), `${m.A}×${m.B}×${m.H} mm`, "ruler"));

@@ -11,11 +11,11 @@ thiết bị và xuất phiếu yêu cầu báo giá (CSV / In-PDF / Word).
 
 ## Dữ liệu
 
-`data.js` (hằng `DATABASE.sources`): 3 dòng sản phẩm, 185 model:
+`data.js` (hằng `DATABASE.sources`): 3 dòng sản phẩm, 482 model:
 
 - Dàn ngưng bằng hơi dạng container hóa C-ATC (EVAPCO) — 24 model
 - Tháp giải nhiệt khép kín dạng container hóa C-ATW (EVAPCO) — 24 model
-- Dàn ngưng bằng hơi ATC-E (EVAPCO) — 137 model
+- Dàn ngưng bằng hơi ATC-E (EVAPCO) — 434 model: 270 model theo Bulletin 172-E (metric), 164 model chỉ có trong Bulletin 153E (đổi sang hệ mét). Năng suất theo Table 2 của 153E. Dựng lại 2026-11-28, xem ghi chú trong app
 
 Số liệu trích từ catalogue của hãng, chỉ để **tham khảo sơ bộ** — đối chiếu tài liệu gốc
 hoặc nhà cung cấp trước khi chọn thiết bị cho dự án thực tế.
